@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Para ti ❤️</title>
+    <style>
+        /* --- ESTILOS RESPONSIVE --- */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec; /* Fondo rosita */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px; /* Margen para que no pegue a los bordes en cel */
+            box-sizing: border-box;
+            overflow: hidden; /* Evita scroll cuando el botón crece */
+        }
+
+        .contenedor {
+            text-align: center;
+            background-color: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%; 
+            max-width: 400px; /* No pasa de este ancho en PC */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.5rem; /* Tamaño adaptable */
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            max-height: 40vh; /* Ocupa máx el 40% de la altura de la pantalla */
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .texto-triste {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+            min-height: 20px; /* Reserva espacio para que no brinque */
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap; /* Importante para que bajen si no caben */
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            /* Evita que el usuario seleccione el texto del botón al dar clicks rápidos */
+            user-select: none; 
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #btn-si {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+            z-index: 10; /* Asegura que siempre quede encima si crece mucho */
+        }
+
+        #btn-no {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3);
+        }
+
+        /* Pantalla final oculta */
+        #mensaje-final {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor" id="pantalla-pregunta">
+        <img id="imagen-gato" src="12.jpg" alt="Gato">
+        
+        <h1 id="pregunta">¿Quisieras regresar conmigo?</h1>
+        <p class="texto-triste" id="texto-persuasion">...</p>
+
+        <div class="botones">
+            <button id="btn-si">Sí</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div class="contenedor" id="mensaje-final">
+        <img src="gatohappy.gif" alt="Gato Feliz">
+        <h1>¡Sabía que dirías que sí! ❤️</h1>
+        <p>Te quiero mucho.</p>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+        const imagenGato = document.getElementById('imagen-gato');
+        const textoPersuasion = document.getElementById('texto-persuasion');
+        const pantallaPregunta = document.getElementById('pantalla-pregunta');
+        const mensajeFinal = document.getElementById('mensaje-final');
+
+        // Valores iniciales
+        let tamañoFuente = 1; // en rem
+        let paddingX = 25;
+        let paddingY = 12;
+
+        const frases = [
+            "¿Estás segura?",
+            "Mira que me voy a poner triste...",
+            "Por favor 🥺",
+            "No me hagas esto...",
+            "Voy a llorar...",
+            "¡Dale otra oportunidad!",
+            "Se que quieres decir que sí",
+            "¡No seas cruel!"
+        ];
+
+        const imagenes = [
+            "13.jpg", 
+            "14.jpg", 
+            "15.jpg", 
+            "16.jpg" 
+        ];
+
+        let contador = 0;
+
+        btnNo.addEventListener('click', () => {
+            // Agrandar botón SÍ (Crecimiento exponencial suave)
+            tamañoFuente += 0.5;
+            paddingX += 8;
+            paddingY += 4;
+            
+            btnSi.style.fontSize = `${tamañoFuente}rem`;
+            btnSi.style.padding = `${paddingY}px ${paddingX}px`;
+
+            // Cambiar textos e imagen
+            if (contador < frases.length) {
+                textoPersuasion.innerText = frases[contador];
+            } else {
+                textoPersuasion.innerText = "¡Ya di que sí por favor! 😭";
+            }
+
+            const indexImg = contador % imagenes.length;
+            imagenGato.src = imagenes[indexImg];
+
+            contador++;
+        });
+
+        btnSi.addEventListener('click', () => {
+            pantallaPregunta.style.display = 'none';
+            mensajeFinal.style.display = 'flex'; // Flex para mantener centrado
+        });
+    </script>
+</body>
+</html>
